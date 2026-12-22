@@ -59,9 +59,9 @@ public class PortfolioService {
         projects.add(new Project(projectSeq.incrementAndGet(), "Sistem Absensi Mahasiswa",
                 "Aplikasi absensi berbasis web dengan rekap kehadiran per mata kuliah.",
                 "Spring Boot, Thymeleaf, MySQL"));
-        projects.add(new Project(projectSeq.incrementAndGet(), "Toko Online Sederhana",
-                "Katalog produk, keranjang belanja, dan checkout dengan tampilan responsif.",
-                "Java, Spring MVC, Bootstrap"));
+        projects.add(new Project(projectSeq.incrementAndGet(), "Website Sistem Pemira",
+                "Aplikasi web Pemilihan Raya (Pemira) untuk pemungutan suara dan rekapitulasi hasil secara online.",
+                "HTML, CSS, JavaScript, GitHub"));
         projects.add(new Project(projectSeq.incrementAndGet(), "Dashboard Penjualan",
                 "Dashboard ringkasan penjualan harian dan bulanan dalam bentuk grafik.",
                 "HTML, CSS, JavaScript, REST API"));
