@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="'Portofolio - ' + ${profile.nama}">Portofolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="nav">
+    <div class="container nav__inner">
+        <a href="#home" class="logo">
+            <svg width="30" height="24" viewBox="0 0 30 24" fill="none" stroke="#7c6cf6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 2 12l7 8"/><path d="M21 4l7 8-7 8"/><path d="M17.5 2 12.5 22" stroke="#9aa0ff"/></svg>
+            <span>CodeCraft</span>
+        </a>
+        <nav class="nav__links" id="navLinks">
+            <a href="#home" class="active">Beranda</a>
+            <a href="#about">Profil</a>
+            <a href="#education">Pendidikan</a>
+            <a href="#skills">Keahlian</a>
+            <a href="#projects">Proyek</a>
+            <a href="#contact">Kontak</a>
+        </nav>
+        <a href="#contact" class="btn btn--primary btn--sm nav__cta">Hubungi Saya <span class="arrow">↗</span></a>
+        <button class="nav__toggle" id="navToggle" aria-label="Buka menu">☰</button>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="container hero__inner">
+        <div class="hero__text">
+            <span class="tag">SAYA SEORANG WEB DEVELOPER</span>
+            <h1>Halo, saya <span class="accent" th:text="${#strings.arraySplit(profile.nama, ' ')[0]}">Budi</span></h1>
+            <h2>Saya membangun aplikasi web.</h2>
+            <p class="lead" th:text="${profile.deskripsi}">Deskripsi singkat.</p>
+            <div class="hero__btns">
+                <a href="#projects" class="btn btn--primary">Lihat Karya Saya <span class="arrow">↗</span></a>
+                <a th:href="@{/api/profile}" class="btn btn--outline" target="_blank">Data Profil (JSON) <span>⬇</span></a>
+            </div>
+            <p class="small-title">TEKNOLOGI YANG SAYA PAKAI</p>
+            <div class="tech-icons">
+                <span class="tech" style="--c:#e34f26">H5</span>
+                <span class="tech" style="--c:#1572b6">C3</span>
+                <span class="tech" style="--c:#f7df1e;--t:#111">JS</span>
+                <span class="tech" style="--c:#e76f00">JV</span>
+                <span class="tech" style="--c:#6db33f">SB</span>
+                <span class="tech" style="--c:#00758f">SQL</span>
+                <span class="tech" style="--c:#f05032">GT</span>
+            </div>
+        </div>
+
+        <div class="hero__visual">
+            <div class="circle"></div>
+            <div class="dots"></div>
+            <img th:src="${profile.foto}" th:alt="'Foto ' + ${profile.nama}" class="hero__photo">
+            <svg class="doodle" width="70" height="90" viewBox="0 0 70 90" fill="none" stroke="#e8e8f5" stroke-width="1.6" stroke-linecap="round"><path d="M52 6c-22 2-38 20-38 42 0 14 8 26 22 30"/><path d="M36 78l-8-8m8 8-9 4"/><path d="M40 54c8-4 18 0 16 8s-14 8-14 0"/></svg>
+            <div class="codecard">
+                <div class="codecard__bar"><span>&lt;/&gt; Code</span><i class="live"></i></div>
+<pre><span class="k">const</span> developer = {
+  nama: <span class="s" th:text="'&quot;' + ${profile.nama} + '&quot;'">"Budi"</span>,
+  nim: <span class="s" th:text="'&quot;' + ${profile.nim} + '&quot;'">"123"</span>,
+  skills: [<span class="s">"Java"</span>, <span class="s">"Spring"</span>,
+    <span class="s">"HTML"</span>, <span class="s">"CSS"</span>],
+  passion: <span class="s">"Membangun
+    solusi web"</span>
+};</pre>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section section--alt" id="about">
+    <div class="container about">
+        <div class="about__text">
+            <span class="tag">PROFIL</span>
+            <h3 class="h3">Saya senang membuat solusi digital</h3>
+            <p th:text="${profile.deskripsi}">Deskripsi</p>
+            <dl class="facts">
+                <div><dt>Nama</dt><dd th:text="${profile.nama}">Nama</dd></div>
+                <div><dt>NIM</dt><dd th:text="${profile.nim}">NIM</dd></div>
+                <div><dt>Program Studi</dt><dd th:text="${profile.programStudi}">Prodi</dd></div>
+                <div><dt>Kampus</dt><dd th:text="${profile.kampus}">Kampus</dd></div>
+            </dl>
+            <a href="#education" class="btn btn--outline btn--sm">Lihat Pendidikan Saya <span>👤</span></a>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <span class="stat__icon">📅</span>
+                <div><strong th:text="${profile.semester}">5</strong><small>Semester Ditempuh</small></div>
+            </div>
+            <div class="stat">
+                <span class="stat__icon stat__icon--2">&lt;/&gt;</span>
+                <div><strong th:text="${#lists.size(projects)} + '+'">3+</strong><small>Proyek Selesai</small></div>
+            </div>
+            <div class="stat">
+                <span class="stat__icon stat__icon--3">☺</span>
+                <div><strong th:text="${#lists.size(skills)} + '+'">9+</strong><small>Keahlian</small></div>
+            </div>
+            <div class="stat">
+                <span class="stat__icon stat__icon--4">🏆</span>
+                <div><strong th:text="${#lists.size(educations)}">3</strong><small>Jenjang Pendidikan</small></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section" id="education">
+    <div class="container">
+        <div class="section__head">
+            <span class="tag tag--plain">PENDIDIKAN</span>
+            <h3 class="h3">Riwayat Pendidikan</h3>
+            <span class="underline"></span>
+        </div>
+        <ul class="timeline">
+            <li th:each="e : ${educations}">
+                <span class="timeline__dot"></span>
+                <div class="timeline__card">
+                    <time th:text="${e.tahun}">2023</time>
+                    <h4 th:text="${e.jenjang} + ' - ' + ${e.institusi}">Institusi</h4>
+                    <p th:text="${e.jurusan}">Jurusan</p>
+                </div>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section section--alt" id="skills">
+    <div class="container">
+        <div class="section__head">
+            <span class="tag tag--plain">KEAHLIAN SAYA</span>
+            <h3 class="h3">Teknologi yang Saya Kuasai</h3>
+            <span class="underline"></span>
+        </div>
+        <div class="skills">
+            <div class="skill" th:each="s : ${skills}">
+                <div class="skill__row">
+                    <span class="skill__name"><b class="skill__badge" th:text="${s.kode}">JV</b><span th:text="${s.nama}">Java</span></span>
+                    <span class="skill__pct" th:text="${s.level} + '%'">85%</span>
+                </div>
+                <div class="bar"><div class="bar__fill" th:style="'width:' + ${s.level} + '%'"></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+    <div class="container">
+        <div class="section__head">
+            <span class="tag tag--plain">PROYEK UNGGULAN</span>
+            <h3 class="h3">Beberapa Karya Terbaru</h3>
+            <span class="underline"></span>
+        </div>
+        <div class="projects">
+            <article class="card" th:each="p, st : ${projects}">
+                <div class="card__thumb" th:classappend="'thumb-' + (${st.index} % 3)">
+                    <span class="card__num" th:text="${#numbers.formatInteger(st.count, 2)}">01</span>
+                    <div class="mock"><i></i><i></i><i></i></div>
+                </div>
+                <div class="card__body">
+                    <h4 th:text="${p.judul}">Judul</h4>
+                    <p th:text="${p.deskripsi}">Deskripsi</p>
+                    <div class="chips">
+                        <span th:each="t : ${#strings.listSplit(p.teknologi, ',')}" th:text="${#strings.trim(t)}">Java</span>
+                    </div>
+                    <a class="card__link" th:href="@{/api/projects/{id}(id=${p.id})}" target="_blank">Lihat Proyek <span>↗</span></a>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section section--alt" id="contact">
+    <div class="container contact">
+        <div class="contact__intro">
+            <span class="tag tag--plain">KONTAK</span>
+            <h3 class="h3">Ada proyek untuk dikerjakan?</h3>
+            <p>Saya terbuka untuk berdiskusi. Kirim pesan lewat formulir ini atau hubungi saya langsung.</p>
+            <ul class="contact__list">
+                <li><span>✉</span><a th:href="'mailto:' + ${profile.email}" th:text="${profile.email}">email</a></li>
+                <li><span>📞</span><a th:href="'tel:' + ${profile.telepon}" th:text="${profile.telepon}">telp</a></li>
+                <li><span>⌥</span><a th:href="${profile.github}" th:text="${profile.github}" target="_blank" rel="noopener">github</a></li>
+            </ul>
+        </div>
+
+        <form class="form" id="contactForm" novalidate>
+            <label>Nama
+                <input type="text" name="nama" placeholder="Nama lengkap Anda">
+                <small class="err" data-for="nama"></small>
+            </label>
+            <label>Email
+                <input type="email" name="email" placeholder="nama@email.com">
+                <small class="err" data-for="email"></small>
+            </label>
+            <label>Pesan
+                <textarea name="pesan" rows="4" placeholder="Tulis pesan Anda"></textarea>
+                <small class="err" data-for="pesan"></small>
+            </label>
+            <button type="submit" class="btn btn--primary">Kirim Pesan <span class="arrow">↗</span></button>
+            <p class="form__status" id="formStatus" role="status"></p>
+        </form>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container footer__inner">
+        <span th:text="'© ' + ${#dates.year(#dates.createNow())} + ' ' + ${profile.nama} + '. Hak cipta dilindungi.'">© 2026</span>
+        <span>Dibuat dengan <b class="heart">♥</b> menggunakan Spring Boot</span>
+    </div>
+</footer>
+
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>
