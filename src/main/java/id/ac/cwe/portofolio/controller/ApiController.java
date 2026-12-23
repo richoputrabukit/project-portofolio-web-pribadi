@@ -71,6 +71,11 @@ public class ApiController {
                 : notFound(id);
     }
 
+    @GetMapping("/contact")
+    public List<ContactMessage> contacts() {
+        return service.getMessages();
+    }
+
     @PostMapping("/contact")
     public ResponseEntity<Map<String, Object>> contact(@Valid @RequestBody ContactMessage message) {
         ContactMessage saved = service.addMessage(message);

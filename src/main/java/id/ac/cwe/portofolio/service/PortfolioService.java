@@ -42,13 +42,14 @@ public class PortfolioService {
     private final List<Skill> skills = List.of(
             new Skill("Java", 85, "JV"),
             new Skill("Spring Boot", 80, "SB"),
-            new Skill("HTML", 90, "H5"),
+            new Skill("HTML", 80, "H5"),
             new Skill("CSS", 85, "C3"),
             new Skill("JavaScript", 75, "JS"),
             new Skill("MySQL", 70, "SQL"),
             new Skill("Git", 80, "GT"),
             new Skill("Bootstrap", 80, "BS"),
             new Skill("REST API", 75, "API"));
+            
 
     private final List<Project> projects = new CopyOnWriteArrayList<>();
     private final List<ContactMessage> messages = new CopyOnWriteArrayList<>();
@@ -95,6 +96,8 @@ public class PortfolioService {
     }
 
     // ---- Pesan kontak ----
+    public List<ContactMessage> getMessages() { return List.copyOf(messages); }
+
     public ContactMessage addMessage(ContactMessage input) {
         ContactMessage saved = input.withId(messageSeq.incrementAndGet());
         messages.add(saved);
